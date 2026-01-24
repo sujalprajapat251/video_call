@@ -1,12 +1,12 @@
 import React from "react";
 import { createContext, useState, useRef, useEffect } from "react";
-import { connect, io } from 'socket.io-client'
+import {  io } from 'socket.io-client'
 import Peer from 'simple-peer';
 import { useNavigate } from "react-router-dom";
 
 const SocketContext = createContext();
 
-const socket = io('https://gsdq74p0-5000.inc1.devtunnels.ms');
+const socket = io('http://localhost:5000');
 
 const ContextProvider = ({ children }) => {
     const Navigate = useNavigate()
@@ -51,13 +51,13 @@ const ContextProvider = ({ children }) => {
         getMedia();
         socket.on('me', (id) => setMe(id));
         socket.on('calluser', ({ from, name: callerName, signal }) => {
-            console.log('data', from, name, signal);
             setCall({ isReceivedCall: true, from, name: callerName, signal })
         })
 
         socket.on('callEnded', () => {
             Navigate('/');
         });
+        // eslint-disable-next-line
     }, [])
 
     const answerCall = () => {

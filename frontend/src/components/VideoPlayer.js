@@ -1,12 +1,9 @@
-import React from 'react';
 import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import { Notifications } from './Notifications';
 import { SocketContext } from '../SocketContext';
 import { useContext, useEffect } from 'react';
-import Button from '@mui/material/Button';
 
 const Video = styled('video')(({ theme }) => ({
     width: '100%',
@@ -35,16 +32,15 @@ const StyledPaper = styled(Paper)({
     height: '100vh',
     maxHeight: '100vh'
 });
-const MarginButton = styled(Button)({
-    marginTop: 20,
-});
+
 export const VideoPlayer = () => {
-    const { name, callAccepted, myVideo, userVideo, callEnded, stream, remoteStream, leaveCall, call } = useContext(SocketContext);
+    const {  callAccepted, myVideo, userVideo, callEnded, stream, remoteStream, leaveCall} = useContext(SocketContext);
 
     useEffect(() => {
         if (myVideo.current && stream) {
             myVideo.current.srcObject = stream;
         }
+        // eslint-disable-next-line
     }, [stream, callAccepted, callEnded]);
 
     useEffect(() => {

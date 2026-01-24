@@ -20,7 +20,6 @@ function Main() {
   const navigate = useNavigate()
 
   const meetingPath = `/meeting/${me}`;
-  const meetingLink = `${window.location.origin}${meetingPath}`;
 
   const handleGetLink = (me) => {
     if (!name.trim()) {
